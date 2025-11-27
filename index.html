@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bangla Weight Loss & Gain Coach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffb3c6 0, #ffd6a5 30%, #bde0fe 70%, #a2d2ff 100%);
+    }
+    .app-container {
+      background: rgba(255, 255, 255, 0.96);
+      width: 95%;
+      max-width: 900px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      padding: 24px 28px 30px;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .app-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1d3557;
+    }
+    .app-subtitle {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    .badge {
+      background: #ffb703;
+      color: #252525;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .section-card {
+      background: #f8f9fa;
+      border-radius: 14px;
+      padding: 14px 16px 18px;
+      border: 1px solid #e0e0e0;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #343a40;
+    }
+    label {
+      font-size: 0.8rem;
+      color: #495057;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+    }
+    input:focus, select:focus {
+      border-color: #1d3557;
+      box-shadow: 0 0 0 2px rgba(29,53,87,0.1);
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1d3557, #457b9d);
+      color: #fff;
+      width: 100%;
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(29,53,87,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(29,53,87,0.35);
+    }
+    .btn-secondary {
+      background: #ffb703;
+      color: #343a40;
+      width: 100%;
+      margin-top: 4px;
+      box-shadow: 0 6px 14px rgba(255,183,3,0.4);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(255,183,3,0.5);
+    }
+    .target-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #edf6f9;
+      border: 1px solid #cde3f1;
+      font-size: 0.9rem;
+    }
+    .target-box b {
+      color: #1d3557;
+    }
+    .small-note {
+      font-size: 0.75rem;
+      color: #6c757d;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+    #summary {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #dee2e6;
+      font-size: 0.9rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    #summary hr {
+      border: none;
+      border-top: 1px solid #dee2e6;
+      margin: 8px 0;
+    }
+    .summary-good {
+      color: #2a9d8f;
+      font-weight: 600;
+    }
+    .summary-bad {
+      color: #e63946;
+      font-weight: 600;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid #dee2e6;
+      background: #fff;
+      color: #495057;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="app-header">
+    <div>
+      <div class="app-title">🍛 Bangla Weight Coach</div>
+      <div class="app-subtitle">
+        Set goal → Get calorie target → Track Bangla foods (bhaat, ruti, dim, mangsho, etc.)
+      </div>
+    </div>
+    <div class="badge">Goal: Lose / Maintain / Gain</div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: User & Goal -->
+    <div class="section-card">
+      <div class="section-title">1️⃣ Your Body & Goal</div>
+
+      <label for="age">Age</label>
+      <input id="age" type="number" placeholder="e.g. 25">
+
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="m">Male</option>
+        <option value="f">Female</option>
+      </select>
+
+      <label for="weight">Weight (kg)</label>
+      <input id="weight" type="number" placeholder="e.g. 95">
+
+      <label for="height">Height (cm)</label>
+      <input id="height" type="number" placeholder="e.g. 170">
+
+      <label for="activity">Activity level</label>
+      <select id="activity">
+        <option value="1">1 - Sedentary (desk job, little exercise)</option>
+        <option value="2">2 - Lightly active (light walking)</option>
+        <option value="3">3 - Moderately active (exercise 3–5 days)</option>
+        <option value="4">4 - Very active (hard exercise)</option>
+        <option value="5">5 - Extra active (physical work + exercise)</option>
+      </select>
+
+      <label for="goal">Goal</label>
+      <select id="goal">
+        <option value="lose_slow">Lose weight (slow, ~0.25 kg/week)</option>
+        <option value="lose_moderate">Lose weight (moderate, ~0.5 kg/week)</option>
+        <option value="maintain">Maintain weight</option>
+        <option value="gain_slow">Gain weight (slow, ~0.25 kg/week)</option>
+        <option value="gain_moderate">Gain weight (moderate, ~0.5 kg/week)</option>
+      </select>
+
+      <button class="btn-primary" onclick="calculateTarget()">
+        🎯 Calculate My Daily Calories
+      </button>
+
+      <div id="targetBox" class="target-box" style="display:none;"></div>
+      <div id="targetNote" class="small-note"></div>
+    </div>
+
+    <!-- Right: Food tracking -->
+    <div class="section-card">
+      <div class="section-title">2️⃣ Track Your Bangla Foods</div>
+
+      <label for="foodSelect">Select food</label>
+      <select id="foodSelect"></select>
+
+      <label for="qty">Quantity</label>
+      <input id="qty" type="number" placeholder="e.g. 1, 2, 3" value="1">
+
+      <button class="btn-secondary" onclick="addFood()">
+        ➕ Add food to today
+      </button>
+
+      <div class="small-note">
+        Tip: Add what you eat for breakfast, lunch, dinner, snacks.  
+        You’ll see if you are below or above your daily target.
+      </div>
+
+      <div id="summary"></div>
+    </div>
+  </div>
+
+  <div class="section-card" style="margin-top: 14px;">
+    <div class="section-title">3️⃣ How this works (quick explanation)</div>
+    <div style="font-size:0.85rem; color:#495057;">
+      • First we estimate your <b>maintenance calories (TDEE)</b> using BMR × activity level. <br>
+      • For <b>weight loss</b>, we subtract a safe daily deficit (about 300–500 kcal/day). <br>
+      • For <b>weight gain</b>, we add a surplus (about 200–500 kcal/day). <br>
+      • Roughly, <b>0.5 kg fat ≈ 3,850 kcal</b>, so a 550 kcal deficit per day ≈ 0.5 kg/week loss. <br>
+      • This is a guideline, not exact medical advice — but good enough for planning. 🙂
+    </div>
+    <div class="pill-row">
+      <div class="pill">Lose: eat <b>less than TDEE</b></div>
+      <div class="pill">Gain: eat <b>more than TDEE</b></div>
+      <div class="pill">Maintain: eat ≈ TDEE</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- Bangla food database ---
+  const FOOD_DB = {
+    bhaat: { name: "Bhaat (Rice) - 1 plate", calories: 325 },
+    ruti: { name: "Ruti - 1 piece", calories: 120 },
+    parota: { name: "Parota - 1 piece", calories: 230 },
+    egg_boiled: { name: "Dim (Boiled)", calories: 75 },
+    egg_fry: { name: "Dim Bhaji (Fry)", calories: 130 },
+    chicken: { name: "Chicken Curry - 100g", calories: 200 },
+    beef: { name: "Beef Curry - 100g", calories: 270 },
+    fish: { name: "Fish Curry - 100g", calories: 200 },
+    dal: { name: "Dal - 1 bowl", calories: 140 },
+    sobji: { name: "Sobji (Mixed veg) - 1 bowl", calories: 100 },
+    alu_bhaji: { name: "Alu Bhaji", calories: 170 },
+    banana: { name: "Banana - 1 medium", calories: 100 },
+    shingara: { name: "Shingara", calories: 160 },
+    samosa: { name: "Samosa", calories: 170 },
+    rosogolla: { name: "Rosogolla", calories: 130 },
+    gulab_jamun: { name: "Gulab Jamun", calories: 170 },
+    dudh_cha: { name: "Dudh Cha", calories: 80 },
+    soft_drink: { name: "Soft drink", calories: 140 }
+  };
+
+  // Fill select
+  const foodSelect = document.getElementById("foodSelect");
+  for (let key in FOOD_DB) {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = `${FOOD_DB[key].name} (${FOOD_DB[key].calories} kcal)`;
+    foodSelect.appendChild(opt);
+  }
+
+  let dailyTarget = 0;
+  let maintenance = 0;
+  let items = [];
+
+  function calculateTarget() {
+    const age = Number(document.getElementById("age").value);
+    const gender = document.getElementById("gender").value;
+    const weight = Number(document.getElementById("weight").value);
+    const height = Number(document.getElementById("height").value);
+    const activity = Number(document.getElementById("activity").value);
+    const goal = document.getElementById("goal").value;
+
+    if (!age || !weight || !height) {
+      alert("Please fill age, weight, and height.");
+      return;
+    }
+
+    // BMR (Mifflin-St Jeor)
+    let bmr = (gender === "m")
+      ? (10 * weight + 6.25 * height - 5 * age + 5)
+      : (10 * weight + 6.25 * height - 5 * age - 161);
+
+    const activityFactor = {1:1.2, 2:1.375, 3:1.55, 4:1.725, 5:1.9}[activity] || 1.2;
+    maintenance = bmr * activityFactor;
+
+    // Decide deficit / surplus based on goal
+    let adjustment = 0;
+    let goalText = "";
+    if (goal === "lose_slow") {
+      adjustment = -300;
+      goalText = "Lose weight slowly (~0.25 kg per week)";
+    } else if (goal === "lose_moderate") {
+      adjustment = -500;
+      goalText = "Lose weight moderately (~0.5 kg per week)";
+    } else if (goal === "gain_slow") {
+      adjustment = +250;
+      goalText = "Gain weight slowly (~0.25 kg per week)";
+    } else if (goal === "gain_moderate") {
+      adjustment = +450;
+      goalText = "Gain weight moderately (~0.5 kg per week)";
+    } else {
+      adjustment = 0;
+      goalText = "Maintain your current weight";
+    }
+
+    dailyTarget = maintenance + adjustment;
+
+    // Estimate weekly change (kg)
+    const dailyDiff = dailyTarget - maintenance; // negative = deficit
+    const weeklyDiffKcal = dailyDiff * 7;       // negative for loss
+    const weeklyChangeKg = weeklyDiffKcal / 7700; // +gain, -loss
+
+    const targetBox = document.getElementById("targetBox");
+    targetBox.style.display = "block";
+    targetBox.innerHTML = `
+      <div><b>Maintenance (TDEE):</b> ${maintenance.toFixed(0)} kcal/day</div>
+      <div><b>Goal:</b> ${goalText}</div>
+      <div><b>Daily target:</b> ${dailyTarget.toFixed(0)} kcal/day</div>
+    `;
+
+    const note = document.getElementById("targetNote");
+    let changeText = "";
+    if (weeklyChangeKg < -0.05) {
+      changeText = `Approx. <b>${Math.abs(weeklyChangeKg).toFixed(2)} kg/week loss</b> if you follow this.`;
+    } else if (weeklyChangeKg > 0.05) {
+      changeText = `Approx. <b>${weeklyChangeKg.toFixed(2)} kg/week gain</b> if you follow this.`;
+    } else {
+      changeText = `Approx. <b>weight maintenance</b> if you follow this.`;
+    }
+    note.innerHTML = changeText + ` (Based on 1 kg ≈ 7,700 kcal, rough estimate.)`;
+  }
+
+  function addFood() {
+    if (!dailyTarget) {
+      alert("First calculate your daily calories.");
+      return;
+    }
+    const food = foodSelect.value;
+    const qty = Number(document.getElementById("qty").value);
+    if (!qty || qty <= 0) {
+      alert("Quantity should be at least 1.");
+      return;
+    }
+    items.push({food, qty});
+    updateSummary();
+  }
+
+  function updateSummary() {
+    let total = 0;
+    let html = "<h4 style='margin:3px 0 6px;'>Today's Foods:</h4>";
+
+    items.forEach((item) => {
+      const f = FOOD_DB[item.food];
+      const c = f.calories * item.qty;
+      total += c;
+      html += `${f.name} × ${item.qty} → ${c} kcal<br>`;
+    });
+
+    if (items.length === 0) {
+      html = "<span style='font-size:0.85rem; color:#6c757d;'>No foods added yet.</span>";
+      document.getElementById("summary").innerHTML = html;
+      return;
+    }
+
+    const remaining = dailyTarget - total;
+    html += "<hr>";
+    html += `Total eaten: <b>${total} kcal</b><br>`;
+    html += `Daily target: <b>${dailyTarget.toFixed(0)} kcal</b><br>`;
+
+    if (remaining >= 0) {
+      html += `You still have <span class="summary-good">${remaining.toFixed(0)} kcal</span> left today. ✅`;
+    } else {
+      html += `You exceeded by <span class="summary-bad">${Math.abs(remaining).toFixed(0)} kcal</span> today. ⚠️`;
+    }
+
+    document.getElementById("summary").innerHTML = html;
+  }
+</script>
+
+</body>
+</html>
